@@ -1317,6 +1317,11 @@
                         "additionalProperties": false,
                         "description": "Discover the peer's models from its model list. Enabled when present, when models has add or remove rules, or when models is omitted. The last successful list is cached in the store and kept when a fetch fails."
                     },
+                    "trust": {
+                        "type": "string",
+                        "default": "remote",
+                        "description": "local or remote. Only local may serve a request carrying the X-Local-Only header. Omit the key, or set any other value, and the peer is remote. Models this instance serves itself are always local. The header is forwarded on a peer hop so the next llama-swap applies the same rule; it is not one of the browser headers stripped before proxying."
+                    },
                     "filters": {
                         "type": "object",
                         "properties": {
